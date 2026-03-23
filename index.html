@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercice d'anglais - Le corps humain - Sid KHALIFA</title>
+<style>
+  body {
+    font-family: 'Comic Sans MS', Arial, sans-serif;
+    background-color: #b3d9ff;
+    margin: 0;
+    padding: 20px;
+  }
+  h1 {
+    text-align: center;
+    color: #fff;
+    background-color: #0066cc;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+  .question {
+    background-color: #e6f3ff;
+    border: 2px solid #4da3ff;
+    border-radius: 10px;
+    margin: 15px 0;
+    padding: 15px;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+  }
+  .question p {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+  input[type="text"] {
+    padding: 6px;
+    border: 2px solid #aad4ff;
+    border-radius: 6px;
+    width: 120px;
+    text-align: center;
+    transition: 0.3s;
+  }
+  input.correct {
+    background-color: #b9f6ca;
+    border-color: #00b050;
+    color: #064d08;
+    font-weight: bold;
+  }
+  input.incorrect {
+    background-color: #ffcccc;
+    border-color: #d32f2f;
+    color: #910000;
+    font-weight: bold;
+  }
+  .controls {
+    text-align: center;
+    margin-top: 30px;
+  }
+  button.action {
+    background-color: #339cff;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    margin: 10px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  button.action:hover {
+    background-color: #007acc;
+  }
+  #score {
+    font-size: 18px;
+    margin-top: 10px;
+    color: #003366;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+  <h1>Exercice d'anglais : Parts of the Body<br>Créé par Sid KHALIFA</h1>
+
+  <div id="quiz"></div>
+
+  <div class="controls">
+    <button class="action" onclick="calculerScore()">Afficher le score</button>
+    <button class="action" onclick="corriger()">Corriger</button>
+    <p id="score"></p>
+  </div>
+
+<script>
+const questions = [
+  {phrase:"This is my ___ (tête).", reponse:"head"},
+  {phrase:"I can hear with my ___ (oreilles).", reponse:"ears"},
+  {phrase:"She washes her ___ (mains) before eating.", reponse:"hands"},
+  {phrase:"He kicked the ball with his ___ (pied).", reponse:"foot"},
+  {phrase:"I can see with my ___ (yeux).", reponse:"eyes"},
+  {phrase:"He has a red ___ (nez).", reponse:"nose"},
+  {phrase:"She is brushing her ___ (cheveux).", reponse:"hair"},
+  {phrase:"I eat with my ___ (bouche).", reponse:"mouth"},
+  {phrase:"There is a ring on my ___ (doigt).", reponse:"finger"},
+  {phrase:"He hurt his ___ (genou) playing football.", reponse:"knee"},
+  {phrase:"The baby is on his mother's ___ (bras).", reponse:"arm"},
+  {phrase:"She wears earrings on her ___ (oreilles).", reponse:"ears"},
+  {phrase:"You have beautiful white ___ (dents).", reponse:"teeth"},
+  {phrase:"The cat is on my ___ (dos).", reponse:"back"},
+  {phrase:"The giraffe has a long ___ (cou).", reponse:"neck"},
+  {phrase:"He put a cap on his ___ (tête).", reponse:"head"},
+  {phrase:"He has a smile on his ___ (visage).", reponse:"face"},
+  {phrase:"You walk with your two ___ (jambes).", reponse:"legs"},
+  {phrase:"The bird is on her ___ (épaule).", reponse:"shoulder"},
+  {phrase:"He cut his ___ (pouce) with a knife.", reponse:"thumb"}
+];
+
+function genererQuiz(){
+  const quiz = document.getElementById("quiz");
+  quiz.innerHTML = "";
+  questions.forEach((q, i) => {
+    const div = document.createElement("div");
+    div.className = "question";
+    div.innerHTML = `<p><b>${i+1}.</b> ${q.phrase}</p>
+      <input type="text" id="rep${i}" placeholder="mot en anglais">`;
+    quiz.appendChild(div);
+  });
+}
+
+function calculerScore(){
+  let score = 0;
+  for(let i=0; i<questions.length; i++){
+    const input = document.getElementById("rep"+i);
+    input.classList.remove("correct","incorrect");
+    const reponse = input.value.trim().toLowerCase();
+    if(reponse === questions[i].reponse){
+      input.classList.add("correct");
+      score++;
+    } else {
+      input.classList.add("incorrect");
+    }
+  }
+  document.getElementById("score").textContent = `Ton score : ${score}/${questions.length}`;
+}
+
+function corriger(){
+  for(let i=0; i<questions.length; i++){
+    const input = document.getElementById("rep"+i);
+    input.value = questions[i].reponse;
+    input.classList.add("correct");
+  }
+}
+
+genererQuiz();
+</script>
+</body>
+</html>
